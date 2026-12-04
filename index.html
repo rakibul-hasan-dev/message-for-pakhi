@@ -3,25 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For My পাখি 🎀🤍</title>
+  <title>Our Little World — পাখি 🎀🤍</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Quicksand:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Quicksand:wght@600;700&display=swap');
 
-    /* 🎨 এখান থেকে সব কালার সহজেই বদলাতে পারবে */
     :root {
-      --bg-top: #fff0f6;
-      --bg-mid: #ffd6e7;
-      --bg-bottom: #ffadd2;
-
-      --main-heart: #ff4d94;       /* বড় হার্টের গোলাপি কালার */
-      --main-heart-shadow: #e62e7a; /* হার্টের নিচের দিকের ডার্ক শেড */
-      --heart-highlight: #ffd6e8;   /* ডান পাশের চকচকে সাদাটে দাগ */
-      --outline-color: #2d0c16;     /* গাঢ় খয়েরি-কালো বর্ডার ও চোখ-মুখ */
-      --blush-color: #ffe3ee;       /* গালের হালকা গোলাপি ব্লাশ */
-
-      --mini-heart-1: #e040a0;      /* বাম পাশের ছোট হার্ট */
-      --mini-heart-2: #e6195e;      /* উপরের ডান পাশের হার্ট */
-      --mini-heart-3: #e53935;      /* নিচের ডান পাশের লাল হার্ট */
+      --bg-top: #fff2f7;
+      --bg-bottom: #ffd9e8;
+      --card-bg: #ffffff;
+      --accent: #ff4d94;
+      --accent-dark: #c2185b;
+      --ink: #2b0d17;
+      --soft-ink: #6e3548;
+      --border: #2b0d17;
     }
 
     * {
@@ -31,357 +25,304 @@
     }
 
     body {
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       font-family: 'Quicksand', 'Hind Siliguri', sans-serif;
-      user-select: none;
+      color: var(--ink);
+      padding: 40px 18px 64px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* হেডার ও কিউট ব্যাজ */
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 2.5px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: var(--soft-ink);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    /* ছবির গ্রিড */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .photo-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 7px 0 var(--border);
       cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .scene {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .photo-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 12px 0 var(--border);
     }
 
-    /* কন্টেইনার ও বাউন্স অ্যানিমেশন */
-    .heart-stage {
-      position: relative;
-      width: 300px;
-      height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: bounce 2.2s ease-in-out infinite;
+    .photo-card:nth-child(even):hover {
+      transform: translateY(-6px) rotate(1deg);
     }
 
-    /* 💖 পিওর CSS দিয়ে তৈরি বড় মেইন হার্ট */
-    .css-heart {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      background: linear-gradient(135deg, var(--main-heart) 65%, var(--main-heart-shadow) 100%);
-      transform: rotate(-45deg);
-      margin-top: 65px;
-      border-bottom: 8px solid var(--outline-color);
-      border-left: 8px solid var(--outline-color);
-      border-bottom-left-radius: 14px;
-      box-shadow: 0 18px 28px rgba(214, 40, 114, 0.28);
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #ffe6f0;
     }
 
-    .css-heart::before,
-    .css-heart::after {
-      content: "";
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      background: var(--main-heart);
-      border-radius: 50%;
-      box-sizing: border-box;
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
     }
 
-    /* হার্টের উপরের বাম গোল অংশ */
-    .css-heart::before {
-      top: -64px;
-      left: -8px;
-      border-top: 8px solid var(--outline-color);
-      border-left: 8px solid var(--outline-color);
+    .photo-card:hover .img-wrap img {
+      transform: scale(1.04);
     }
 
-    /* হার্টের উপরের ডান গোল অংশ */
-    .css-heart::after {
-      top: -8px;
-      left: 56px;
-      border-top: 8px solid var(--outline-color);
-      border-right: 8px solid var(--outline-color);
-      background: linear-gradient(180deg, var(--main-heart) 60%, var(--main-heart-shadow) 100%);
+    .caption {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
     }
 
-    /* হার্টের ডান পাশের চকচকে হাইলাইট */
-    .highlight {
-      position: absolute;
-      width: 22px;
-      height: 44px;
-      border-right: 6px solid var(--heart-highlight);
-      border-radius: 50%;
-      top: 108px;
-      right: 76px;
-      transform: rotate(-18deg);
-      z-index: 4;
+    .sub-caption {
+      margin-top: 3px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--soft-ink);
     }
 
-    /* 😊 মুখের এক্সপ্রেশন (> w <) — সম্পূর্ণ CSS দিয়ে */
-    .face {
-      position: absolute;
-      top: 142px;
-      width: 140px;
-      height: 65px;
-      z-index: 5;
-    }
-
-    /* বাম চোখ (>) */
-    .eye-left::before,
-    .eye-left::after {
-      content: "";
-      position: absolute;
-      left: 16px;
-      width: 24px;
-      height: 6px;
-      background: var(--outline-color);
-      border-radius: 6px;
-    }
-    .eye-left::before { top: 8px; transform: rotate(24deg); }
-    .eye-left::after  { top: 18px; transform: rotate(-24deg); }
-
-    /* ডান চোখ (<) */
-    .eye-right::before,
-    .eye-right::after {
-      content: "";
-      position: absolute;
-      right: 16px;
-      width: 24px;
-      height: 6px;
-      background: var(--outline-color);
-      border-radius: 6px;
-    }
-    .eye-right::before { top: 8px; transform: rotate(-24deg); }
-    .eye-right::after  { top: 18px; transform: rotate(24deg); }
-
-    /* দুই গালের ব্লাশ */
-    .blush {
-      position: absolute;
-      top: 28px;
-      width: 26px;
-      height: 15px;
-      background: var(--blush-color);
-      border-radius: 50%;
-    }
-    .blush.left { left: 12px; }
-    .blush.right { right: 12px; }
-
-    /* কিউট মুখ (w) */
-    .mouth {
-      position: absolute;
-      top: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-    }
-    .mouth span {
-      width: 20px;
-      height: 14px;
-      border: 5.5px solid var(--outline-color);
-      border-top: none;
-      border-radius: 0 0 14px 14px;
-    }
-    .mouth span:last-child {
-      margin-left: -5.5px;
-    }
-
-    /* 💕 উপরের ৩টি ভাসমান CSS মিনি হার্ট */
-    .mini-heart {
-      position: absolute;
-      transform: rotate(-45deg);
-      border-bottom: 5px solid var(--outline-color);
-      border-left: 5px solid var(--outline-color);
-      border-bottom-left-radius: 4px;
-    }
-    .mini-heart::before,
-    .mini-heart::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      box-sizing: border-box;
-    }
-
-    /* ১. বাম পাশের ম্যাজেন্টা হার্ট */
-    .mh-1 {
-      width: 30px;
-      height: 30px;
-      background: var(--mini-heart-1);
-      top: 42px;
-      left: 72px;
-      animation: float1 2.5s ease-in-out infinite;
-    }
-    .mh-1::before, .mh-1::after {
-      width: 30px; height: 30px; background: var(--mini-heart-1);
-    }
-    .mh-1::before { top: -17px; left: -5px; border-top: 5px solid var(--outline-color); border-left: 5px solid var(--outline-color); }
-    .mh-1::after  { top: -5px; left: 13px; border-top: 5px solid var(--outline-color); border-right: 5px solid var(--outline-color); }
-
-    /* ২. উপরের ডান পাশের বড় হার্ট */
-    .mh-2 {
-      width: 42px;
-      height: 42px;
-      background: var(--mini-heart-2);
-      top: 24px;
-      right: 78px;
-      animation: float2 3s ease-in-out infinite;
-    }
-    .mh-2::before, .mh-2::after {
-      width: 42px; height: 42px; background: var(--mini-heart-2);
-    }
-    .mh-2::before { top: -23px; left: -5px; border-top: 5px solid var(--outline-color); border-left: 5px solid var(--outline-color); }
-    .mh-2::after  { top: -5px; left: 19px; border-top: 5px solid var(--outline-color); border-right: 5px solid var(--outline-color); }
-
-    /* ৩. ডান পাশের ছোট লাল হার্ট */
-    .mh-3 {
-      width: 28px;
-      height: 28px;
-      background: var(--mini-heart-3);
-      top: 98px;
-      right: 26px;
-      animation: float1 2.8s ease-in-out infinite 0.5s;
-    }
-    .mh-3::before, .mh-3::after {
-      width: 28px; height: 28px; background: var(--mini-heart-3);
-    }
-    .mh-3::before { top: -16px; left: -5px; border-top: 5px solid var(--outline-color); border-left: 5px solid var(--outline-color); }
-    .mh-3::after  { top: -5px; left: 12px; border-top: 5px solid var(--outline-color); border-right: 5px solid var(--outline-color); }
-
-    /* নিচের ছায়া */
-    .ground-shadow {
-      width: 155px;
-      height: 18px;
-      background: rgba(65, 20, 38, 0.22);
-      border-radius: 50%;
-      margin-top: 6px;
-      animation: shadowPulse 2.2s ease-in-out infinite;
-    }
-
-    /* মেসেজ কার্ড */
-    .message-box {
-      margin-top: 24px;
+    /* ফুটার নোট */
+    .footer-note {
+      margin-top: 40px;
       text-align: center;
       background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(8px);
-      padding: 16px 32px;
-      border-radius: 24px;
-      border: 3px solid var(--outline-color);
-      box-shadow: 0 7px 0 var(--outline-color);
-    }
-
-    .message-box h1 {
-      font-size: 1.9rem;
-      color: #d81b60;
-    }
-
-    .message-box p {
-      margin-top: 6px;
-      font-size: 1.05rem;
-      color: var(--outline-color);
+      border: 2.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 24px;
       font-weight: 700;
+      color: var(--soft-ink);
     }
 
-    .tap-hint {
+    /* বড় করে দেখার মোডাল (Lightbox) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 8, 16, 0.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      max-width: 460px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 16px 22px;
+      box-shadow: 0 12px 0 var(--border);
+      text-align: center;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff5f9;
+    }
+
+    .modal-title {
       margin-top: 14px;
-      font-size: 0.85rem;
-      color: #882948;
-      font-weight: 600;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .modal-msg {
+      margin-top: 6px;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .pop-heart {
       position: fixed;
-      font-size: 22px;
+      font-size: 20px;
       pointer-events: none;
-      animation: flyUp 1.4s ease-out forwards;
-      z-index: 10;
+      animation: flyUp 1.3s ease-out forwards;
+      z-index: 40;
     }
 
-    @keyframes bounce {
+    @keyframes gentleFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-16px); }
-    }
-
-    @keyframes shadowPulse {
-      0%, 100% { transform: scale(1); opacity: 0.25; }
-      50% { transform: scale(0.8); opacity: 0.14; }
-    }
-
-    @keyframes float1 {
-      0%, 100% { transform: rotate(-45deg) translate(0, 0); }
-      50% { transform: rotate(-38deg) translate(5px, -8px); }
-    }
-
-    @keyframes float2 {
-      0%, 100% { transform: rotate(-45deg) translate(0, 0); }
-      50% { transform: rotate(-52deg) translate(-4px, -10px); }
+      50% { transform: translateY(-6px); }
     }
 
     @keyframes flyUp {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
-      100% { opacity: 0; transform: translate(-50%, -140px) scale(1.4); }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -120px) scale(1.35); }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">💖 >w< For My পাখি 🎀🤍</div>
+      <h1>সবচেয়ে প্রিয় মানুষটার কিছু মুহূর্ত</h1>
+      <p>যেকোনো ছবির ওপর ক্লিক করে বড় করে দেখতে পারো ✨</p>
+    </div>
 
-  <div class="scene">
-    <div class="heart-stage">
-      <!-- CSS দিয়ে তৈরি ৩টি ছোট হার্ট -->
-      <div class="mini-heart mh-1"></div>
-      <div class="mini-heart mh-2"></div>
-      <div class="mini-heart mh-3"></div>
-
-      <!-- CSS দিয়ে তৈরি বড় মেইন হার্ট -->
-      <div class="css-heart"></div>
-      <div class="highlight"></div>
-
-      <!-- CSS দিয়ে তৈরি কিউট চোখ-মুখ -->
-      <div class="face">
-        <div class="eye-left"></div>
-        <div class="eye-right"></div>
-        <div class="blush left"></div>
-        <div class="blush right"></div>
-        <div class="mouth">
-          <span></span>
-          <span></span>
+    <!-- 🎨 এখান থেকে ছবির পাথ ও ক্যাপশন নিজের মতো বদলাতে পারবে -->
+    <div class="gallery">
+      <div class="photo-card"
+           data-img="images/pic1.jpg"
+           data-title="মুহূর্ত ০১ 💗"
+           data-msg="এই হাসিটার জন্যই তো দিনগুলো এত সুন্দর লাগে।">
+        <div class="img-wrap">
+          <img src="images/pic1.jpg" alt="পাখির ছবি ১" />
         </div>
+        <div class="caption">সবচেয়ে প্রিয় হাসি ✨</div>
+        <div class="sub-caption">ক্লিক করলে বড় করে দেখা যাবে</div>
+      </div>
+
+      <div class="photo-card"
+           data-img="images/pic2.jpg"
+           data-title="মুহূর্ত ০২ 🎀"
+           data-msg="তুমি পাশে থাকলে সব ক্লান্তি নিমিষেই উধাও হয়ে যায়।">
+        <div class="img-wrap">
+          <img src="images/pic2.jpg" alt="পাখির ছবি ২" />
+        </div>
+        <div class="caption">আমার শান্তির জায়গা 🤍</div>
+        <div class="sub-caption">ক্লিক করলে বড় করে দেখা যাবে</div>
+      </div>
+
+      <div class="photo-card"
+           data-img="images/pic3.jpg"
+           data-title="মুহূর্ত ০৩ 💕"
+           data-msg="এভাবেই সবসময় ভালো থেকো, Misses।">
+        <div class="img-wrap">
+          <img src="images/pic3.jpg" alt="পাখির ছবি ৩" />
+        </div>
+        <div class="caption">চিরকাল এমনই থেকো 💖</div>
+        <div class="sub-caption">ক্লিক করলে বড় করে দেখা যাবে</div>
       </div>
     </div>
 
-    <div class="ground-shadow"></div>
-
-    <div class="message-box">
-      <h1>শুধু তোমার জন্য, পাখি 🎀🤍</h1>
-      <p id="subText">তুমি হাসলেই পুরো দুনিয়াটা সুন্দর হয়ে যায় ✨</p>
+    <div class="footer-note">
+      কোড লিখে বানানো ছোট্ট একটা উপহার — শুধু তোমার জন্য, পাখি 🎀🤍
     </div>
+  </div>
 
-    <div class="tap-hint">(যেকোনো জায়গায় ক্লিক করো 💗)</div>
+  <!-- ছবি বড় করে দেখার মোডাল -->
+  <div class="modal" id="photoModal">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal" aria-label="বন্ধ করুন">✕</button>
+      <img id="modalImg" src="" alt="বড় ছবি" />
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-msg" id="modalMsg"></div>
+    </div>
   </div>
 
   <script>
-    const quotes = [
-      "তুমি হাসলেই পুরো দুনিয়াটা সুন্দর হয়ে যায় ✨",
-      "আমার সবচেয়ে প্রিয় মানুষটা তুমিই 💖",
-      "সবসময় এভাবেই পাশে থেকো, Misses 🎀🤍",
-      "তোমার জন্য এক আকাশ ভালোবাসা 🍓💕"
-    ];
+    const cards = document.querySelectorAll(".photo-card");
+    const modal = document.getElementById("photoModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMsg = document.getElementById("modalMsg");
+    const closeModal = document.getElementById("closeModal");
+    const hearts = ["💖", "💗", "🎀", "🤍", "✨"];
 
-    let index = 0;
-    const subText = document.getElementById("subText");
-    const emojis = ["💖", "💗", "🎀", "🤍", "💕", "✨"];
+    cards.forEach((card) => {
+      card.addEventListener("click", (e) => {
+        e.stopPropagation();
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.title;
+        modalMsg.textContent = card.dataset.msg;
+        modal.classList.add("active");
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
 
     document.body.addEventListener("click", (e) => {
-      index = (index + 1) % quotes.length;
-      subText.textContent = quotes[index];
-
-      for (let i = 0; i < 6; i++) {
-        const heart = document.createElement("span");
-        heart.className = "pop-heart";
-        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        heart.style.left = (e.clientX + (Math.random() * 80 - 40)) + "px";
-        heart.style.top = (e.clientY + (Math.random() * 40 - 20)) + "px";
-        document.body.appendChild(heart);
-
-        setTimeout(() => heart.remove(), 1400);
-      }
+      const h = document.createElement("span");
+      h.className = "pop-heart";
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = e.clientX + "px";
+      h.style.top = e.clientY + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1300);
     });
   </script>
 </body>
